@@ -34,6 +34,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from decimal import Decimal
+from typing import Optional
 
 from kdp_cover.constants import (
     CATALOG_EXACT_TOLERANCE_IN,
@@ -49,7 +50,8 @@ from kdp_cover.errors import KdpInputError
 from kdp_cover.papers import Paper
 
 # (min, max) or None when that ink and paper is not offered.
-PageBand = tuple[int, int] | None
+# Evaluated at import, so this cannot use the 3.10 `X | None` syntax.
+PageBand = Optional[tuple[int, int]]
 
 _COMMON: tuple[PageBand, ...] = (
     (24, 828),
